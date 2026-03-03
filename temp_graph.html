@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 620px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#457b9d", "font": {"color": "#333333"}, "id": 227746, "label": 227746, "shape": "dot", "size": 24, "title": "Account 227746\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 674923, "label": 674923, "shape": "dot", "size": 24, "title": "Account 674923\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 620757, "label": 620757, "shape": "dot", "size": 24, "title": "Account 620757\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 620758, "label": 620758, "shape": "dot", "size": 24, "title": "Account 620758\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 152057, "label": 152057, "shape": "dot", "size": 24, "title": "Account 152057\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 152058, "label": 152058, "shape": "dot", "size": 24, "title": "Account 152058\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 948766, "label": 948766, "shape": "dot", "size": 24, "title": "Account 948766\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 948767, "label": 948767, "shape": "dot", "size": 24, "title": "Account 948767\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 115892, "label": 115892, "shape": "dot", "size": 24, "title": "Account 115892\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 111555, "label": 111555, "shape": "dot", "size": 24, "title": "Account 111555\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 368478, "label": 368478, "shape": "dot", "size": 24, "title": "Account 368478\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 792730, "label": 792730, "shape": "dot", "size": 24, "title": "Account 792730\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 809692, "label": 809692, "shape": "dot", "size": 24, "title": "Account 809692\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 818899, "label": 818899, "shape": "dot", "size": 24, "title": "Account 818899\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 805345, "label": 805345, "shape": "dot", "size": 24, "title": "Account 805345\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 205057, "label": 205057, "shape": "dot", "size": 24, "title": "Account 205057\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 948712, "label": 948712, "shape": "dot", "size": 24, "title": "Account 948712\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 556208, "label": 556208, "shape": "dot", "size": 24, "title": "Account 556208\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 426372, "label": 426372, "shape": "dot", "size": 24, "title": "Account 426372\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 426373, "label": 426373, "shape": "dot", "size": 24, "title": "Account 426373\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 214348, "label": 214348, "shape": "dot", "size": 24, "title": "Account 214348\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 949942, "label": 949942, "shape": "dot", "size": 24, "title": "Account 949942\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 723402, "label": 723402, "shape": "dot", "size": 24, "title": "Account 723402\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 886847, "label": 886847, "shape": "dot", "size": 24, "title": "Account 886847\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 258691, "label": 258691, "shape": "dot", "size": 24, "title": "Account 258691\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 224445, "label": 224445, "shape": "dot", "size": 24, "title": "Account 224445\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 933530, "label": 933530, "shape": "dot", "size": 24, "title": "Account 933530\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 622628, "label": 622628, "shape": "dot", "size": 24, "title": "Account 622628\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 331560, "label": 331560, "shape": "dot", "size": 24, "title": "Account 331560\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 150322, "label": 150322, "shape": "dot", "size": 24, "title": "Account 150322\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 457978, "label": 457978, "shape": "dot", "size": 24, "title": "Account 457978\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 785337, "label": 785337, "shape": "dot", "size": 24, "title": "Account 785337\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 846090, "label": 846090, "shape": "dot", "size": 24, "title": "Account 846090\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 432032, "label": 432032, "shape": "dot", "size": 24, "title": "Account 432032\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 258358, "label": 258358, "shape": "dot", "size": 24, "title": "Account 258358\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 491051, "label": 491051, "shape": "dot", "size": 24, "title": "Account 491051\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 314360, "label": 314360, "shape": "dot", "size": 24, "title": "Account 314360\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 282693, "label": 282693, "shape": "dot", "size": 24, "title": "Account 282693\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 883241, "label": 883241, "shape": "dot", "size": 24, "title": "Account 883241\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 883242, "label": 883242, "shape": "dot", "size": 24, "title": "Account 883242\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 205465, "label": 205465, "shape": "dot", "size": 24, "title": "Account 205465\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 433488, "label": 433488, "shape": "dot", "size": 24, "title": "Account 433488\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 473373, "label": 473373, "shape": "dot", "size": 24, "title": "Account 473373\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 481256, "label": 481256, "shape": "dot", "size": 24, "title": "Account 481256\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 587500, "label": 587500, "shape": "dot", "size": 24, "title": "Account 587500\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 116677, "label": 116677, "shape": "dot", "size": 24, "title": "Account 116677\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 452759, "label": 452759, "shape": "dot", "size": 24, "title": "Account 452759\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 276458, "label": 276458, "shape": "dot", "size": 24, "title": "Account 276458\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 552532, "label": 552532, "shape": "dot", "size": 24, "title": "Account 552532\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 759889, "label": 759889, "shape": "dot", "size": 24, "title": "Account 759889\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 522971, "label": 522971, "shape": "dot", "size": 24, "title": "Account 522971\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 555857, "label": 555857, "shape": "dot", "size": 24, "title": "Account 555857\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 386590, "label": 386590, "shape": "dot", "size": 24, "title": "Account 386590\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 347097, "label": 347097, "shape": "dot", "size": 24, "title": "Account 347097\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 329420, "label": 329420, "shape": "dot", "size": 24, "title": "Account 329420\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 563776, "label": 563776, "shape": "dot", "size": 24, "title": "Account 563776\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 647772, "label": 647772, "shape": "dot", "size": 24, "title": "Account 647772\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 647773, "label": 647773, "shape": "dot", "size": 24, "title": "Account 647773\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 773074, "label": 773074, "shape": "dot", "size": 24, "title": "Account 773074\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 418199, "label": 418199, "shape": "dot", "size": 24, "title": "Account 418199\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 802466, "label": 802466, "shape": "dot", "size": 24, "title": "Account 802466\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 583909, "label": 583909, "shape": "dot", "size": 24, "title": "Account 583909\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 528656, "label": 528656, "shape": "dot", "size": 24, "title": "Account 528656\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 476118, "label": 476118, "shape": "dot", "size": 24, "title": "Account 476118\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 900927, "label": 900927, "shape": "dot", "size": 24, "title": "Account 900927\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 538035, "label": 538035, "shape": "dot", "size": 24, "title": "Account 538035\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 876228, "label": 876228, "shape": "dot", "size": 24, "title": "Account 876228\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 876229, "label": 876229, "shape": "dot", "size": 24, "title": "Account 876229\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 658576, "label": 658576, "shape": "dot", "size": 24, "title": "Account 658576\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 491255, "label": 491255, "shape": "dot", "size": 24, "title": "Account 491255\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 952682, "label": 952682, "shape": "dot", "size": 24, "title": "Account 952682\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 952683, "label": 952683, "shape": "dot", "size": 24, "title": "Account 952683\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 639403, "label": 639403, "shape": "dot", "size": 24, "title": "Account 639403\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 706053, "label": 706053, "shape": "dot", "size": 24, "title": "Account 706053\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 831324, "label": 831324, "shape": "dot", "size": 24, "title": "Account 831324\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 319136, "label": 319136, "shape": "dot", "size": 24, "title": "Account 319136\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 787580, "label": 787580, "shape": "dot", "size": 24, "title": "Account 787580\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 787581, "label": 787581, "shape": "dot", "size": 24, "title": "Account 787581\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 653943, "label": 653943, "shape": "dot", "size": 24, "title": "Account 653943\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 695707, "label": 695707, "shape": "dot", "size": 24, "title": "Account 695707\nDegree: 1"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100001, "label": 100001, "shape": "dot", "size": 24, "title": "Account 100001\nHIGH VELOCITY \u2013 Suspicious\nDegree: 1"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100002, "label": 100002, "shape": "dot", "size": 36, "title": "Account 100002\nHIGH VELOCITY \u2013 Suspicious\nDegree: 3"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100003, "label": 100003, "shape": "dot", "size": 36, "title": "Account 100003\nHIGH VELOCITY \u2013 Suspicious\nDegree: 3"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 263990, "label": 263990, "shape": "dot", "size": 24, "title": "Account 263990\nDegree: 1"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100004, "label": 100004, "shape": "dot", "size": 42, "title": "Account 100004\nHIGH VELOCITY \u2013 Suspicious\nDegree: 4"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 222026, "label": 222026, "shape": "dot", "size": 24, "title": "Account 222026\nDegree: 1"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100005, "label": 100005, "shape": "dot", "size": 36, "title": "Account 100005\nHIGH VELOCITY \u2013 Suspicious\nDegree: 3"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 285047, "label": 285047, "shape": "dot", "size": 24, "title": "Account 285047\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 234304, "label": 234304, "shape": "dot", "size": 24, "title": "Account 234304\nDegree: 1"}, {"color": "#e63946", "font": {"color": "#333333"}, "id": 100006, "label": 100006, "shape": "dot", "size": 30, "title": "Account 100006\nHIGH VELOCITY \u2013 Suspicious\nDegree: 2"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 233264, "label": 233264, "shape": "dot", "size": 24, "title": "Account 233264\nDegree: 1"}, {"color": "#457b9d", "font": {"color": "#333333"}, "id": 274671, "label": 274671, "shape": "dot", "size": 24, "title": "Account 274671\nDegree: 1"}]);
+                  edges = new vis.DataSet([{"amount": 18102.43, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 227746, "time": "2026-03-03 13:45:16.284686", "title": "\u20b918,102 via ATM", "to": 674923, "width": 1.5085358333333334}, {"amount": 23337.53, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 620757, "time": "2026-03-03 13:48:16.285686", "title": "\u20b923,338 via ATM", "to": 620758, "width": 1.9447941666666666}, {"amount": 40697.01, "arrows": "to", "channel": "Web", "color": "#e63946", "from": 152057, "time": "2026-03-03 13:37:16.285686", "title": "\u20b940,697 via Web", "to": 152058, "width": 3.3914175}, {"amount": 36124.16, "arrows": "to", "channel": "UPI", "color": "#e63946", "from": 948766, "time": "2026-03-03 13:29:16.285686", "title": "\u20b936,124 via UPI", "to": 948767, "width": 3.010346666666667}, {"amount": 45464.94, "arrows": "to", "channel": "Web", "color": "#e63946", "from": 115892, "time": "2026-03-03 13:40:16.285686", "title": "\u20b945,465 via Web", "to": 111555, "width": 3.788745}, {"amount": 36383.64, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 368478, "time": "2026-03-03 13:33:16.285686", "title": "\u20b936,384 via Wallet", "to": 792730, "width": 3.03197}, {"amount": 5930.45, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 809692, "time": "2026-03-03 13:14:16.285686", "title": "\u20b95,930 via UPI", "to": 818899, "width": 1.2}, {"amount": 19751.38, "arrows": "to", "channel": "Wallet", "color": "#a8dadc", "from": 805345, "time": "2026-03-03 13:08:16.285686", "title": "\u20b919,751 via Wallet", "to": 205057, "width": 1.6459483333333333}, {"amount": 46715.24, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 948712, "time": "2026-03-03 12:54:16.285686", "title": "\u20b946,715 via Wallet", "to": 556208, "width": 3.8929366666666665}, {"amount": 7793.87, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 426372, "time": "2026-03-03 13:39:16.285686", "title": "\u20b97,794 via ATM", "to": 426373, "width": 1.2}, {"amount": 12648.76, "arrows": "to", "channel": "Wallet", "color": "#a8dadc", "from": 214348, "time": "2026-03-03 13:13:16.285686", "title": "\u20b912,649 via Wallet", "to": 949942, "width": 1.2}, {"amount": 2690.35, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 723402, "time": "2026-03-03 13:43:16.285686", "title": "\u20b92,690 via UPI", "to": 886847, "width": 1.2}, {"amount": 7571.92, "arrows": "to", "channel": "MobileApp", "color": "#a8dadc", "from": 258691, "time": "2026-03-03 13:07:16.285686", "title": "\u20b97,572 via MobileApp", "to": 224445, "width": 1.2}, {"amount": 12706.82, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 933530, "time": "2026-03-03 13:08:16.285686", "title": "\u20b912,707 via ATM", "to": 622628, "width": 1.2}, {"amount": 16405.0, "arrows": "to", "channel": "MobileApp", "color": "#a8dadc", "from": 331560, "time": "2026-03-03 13:05:16.285686", "title": "\u20b916,405 via MobileApp", "to": 150322, "width": 1.3670833333333334}, {"amount": 43288.63, "arrows": "to", "channel": "Web", "color": "#e63946", "from": 457978, "time": "2026-03-03 13:25:16.285686", "title": "\u20b943,289 via Web", "to": 785337, "width": 3.6073858333333333}, {"amount": 22103.29, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 846090, "time": "2026-03-03 13:28:16.285686", "title": "\u20b922,103 via ATM", "to": 432032, "width": 1.8419408333333334}, {"amount": 13625.79, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 258358, "time": "2026-03-03 13:46:16.285686", "title": "\u20b913,626 via ATM", "to": 491051, "width": 1.2}, {"amount": 22823.67, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 314360, "time": "2026-03-03 13:41:16.285686", "title": "\u20b922,824 via ATM", "to": 282693, "width": 1.9019724999999998}, {"amount": 9433.63, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 883241, "time": "2026-03-03 13:06:16.285686", "title": "\u20b99,434 via ATM", "to": 883242, "width": 1.2}, {"amount": 4000.29, "arrows": "to", "channel": "Web", "color": "#a8dadc", "from": 205465, "time": "2026-03-03 13:30:16.285686", "title": "\u20b94,000 via Web", "to": 433488, "width": 1.2}, {"amount": 41742.52, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 473373, "time": "2026-03-03 13:17:16.285686", "title": "\u20b941,743 via Wallet", "to": 481256, "width": 3.478543333333333}, {"amount": 6922.09, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 587500, "time": "2026-03-03 13:44:16.285686", "title": "\u20b96,922 via ATM", "to": 116677, "width": 1.2}, {"amount": 20766.56, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 452759, "time": "2026-03-03 13:20:16.285686", "title": "\u20b920,767 via ATM", "to": 276458, "width": 1.7305466666666667}, {"amount": 9425.04, "arrows": "to", "channel": "Web", "color": "#a8dadc", "from": 552532, "time": "2026-03-03 13:49:16.285686", "title": "\u20b99,425 via Web", "to": 759889, "width": 1.2}, {"amount": 40581.51, "arrows": "to", "channel": "ATM", "color": "#e63946", "from": 522971, "time": "2026-03-03 12:55:16.285686", "title": "\u20b940,582 via ATM", "to": 555857, "width": 3.3817925}, {"amount": 17139.05, "arrows": "to", "channel": "MobileApp", "color": "#a8dadc", "from": 386590, "time": "2026-03-03 13:08:16.285686", "title": "\u20b917,139 via MobileApp", "to": 347097, "width": 1.4282541666666666}, {"amount": 18475.36, "arrows": "to", "channel": "Web", "color": "#a8dadc", "from": 329420, "time": "2026-03-03 13:17:16.285686", "title": "\u20b918,475 via Web", "to": 563776, "width": 1.5396133333333333}, {"amount": 8091.84, "arrows": "to", "channel": "MobileApp", "color": "#a8dadc", "from": 647772, "time": "2026-03-03 13:06:16.285686", "title": "\u20b98,092 via MobileApp", "to": 647773, "width": 1.2}, {"amount": 47182.98, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 773074, "time": "2026-03-03 13:21:16.285686", "title": "\u20b947,183 via Wallet", "to": 418199, "width": 3.931915}, {"amount": 22992.43, "arrows": "to", "channel": "Web", "color": "#a8dadc", "from": 802466, "time": "2026-03-03 13:43:16.285686", "title": "\u20b922,992 via Web", "to": 583909, "width": 1.9160358333333334}, {"amount": 5788.25, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 528656, "time": "2026-03-03 13:00:16.285686", "title": "\u20b95,788 via UPI", "to": 476118, "width": 1.2}, {"amount": 13765.42, "arrows": "to", "channel": "Wallet", "color": "#a8dadc", "from": 900927, "time": "2026-03-03 13:19:16.285686", "title": "\u20b913,765 via Wallet", "to": 538035, "width": 1.2}, {"amount": 19197.64, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 876228, "time": "2026-03-03 13:27:16.285686", "title": "\u20b919,198 via ATM", "to": 876229, "width": 1.5998033333333332}, {"amount": 18527.55, "arrows": "to", "channel": "MobileApp", "color": "#a8dadc", "from": 658576, "time": "2026-03-03 13:37:16.285686", "title": "\u20b918,528 via MobileApp", "to": 491255, "width": 1.5439625}, {"amount": 17157.65, "arrows": "to", "channel": "ATM", "color": "#a8dadc", "from": 952682, "time": "2026-03-03 13:14:16.285686", "title": "\u20b917,158 via ATM", "to": 952683, "width": 1.4298041666666668}, {"amount": 17313.66, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 639403, "time": "2026-03-03 13:44:16.285686", "title": "\u20b917,314 via UPI", "to": 706053, "width": 1.442805}, {"amount": 9461.31, "arrows": "to", "channel": "Wallet", "color": "#a8dadc", "from": 831324, "time": "2026-03-03 12:58:16.285686", "title": "\u20b99,461 via Wallet", "to": 319136, "width": 1.2}, {"amount": 17470.74, "arrows": "to", "channel": "Wallet", "color": "#a8dadc", "from": 787580, "time": "2026-03-03 13:28:16.285686", "title": "\u20b917,471 via Wallet", "to": 787581, "width": 1.4558950000000002}, {"amount": 49484.45, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 653943, "time": "2026-03-03 13:51:16.285686", "title": "\u20b949,484 via Wallet", "to": 695707, "width": 4.123704166666666}, {"amount": 35788.83, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 100001, "time": "2026-03-03 13:54:35.406585", "title": "\u20b935,789 via Wallet", "to": 100002, "width": 2.9824025}, {"amount": 44055.4, "arrows": "to", "channel": "ATM", "color": "#e63946", "from": 100002, "time": "2026-03-03 13:55:47.406585", "title": "\u20b944,055 via ATM", "to": 100003, "width": 3.6712833333333337}, {"amount": 18832.16, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 100002, "time": "2026-03-03 14:03:35.414582", "title": "\u20b918,832 via UPI", "to": 263990, "width": 1.5693466666666667}, {"amount": 44866.11, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 100003, "time": "2026-03-03 13:56:59.406585", "title": "\u20b944,866 via Wallet", "to": 100004, "width": 3.7388425}, {"amount": 15427.96, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 100003, "time": "2026-03-03 14:02:35.415087", "title": "\u20b915,428 via UPI", "to": 222026, "width": 1.2856633333333332}, {"amount": 33190.74, "arrows": "to", "channel": "Wallet", "color": "#e63946", "from": 100004, "time": "2026-03-03 13:58:11.406585", "title": "\u20b933,191 via Wallet", "to": 100005, "width": 2.765895}, {"amount": 27971.6, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 100004, "time": "2026-03-03 14:04:35.413583", "title": "\u20b927,972 via UPI", "to": 285047, "width": 2.3309666666666664}, {"amount": 34605.45, "arrows": "to", "channel": "UPI", "color": "#e63946", "from": 100004, "time": "2026-03-03 14:04:35.415087", "title": "\u20b934,605 via UPI", "to": 234304, "width": 2.8837875}, {"amount": 33503.08, "arrows": "to", "channel": "ATM", "color": "#e63946", "from": 100005, "time": "2026-03-03 13:59:23.406585", "title": "\u20b933,503 via ATM", "to": 100006, "width": 2.7919233333333335}, {"amount": 19246.87, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 100005, "time": "2026-03-03 14:05:35.416738", "title": "\u20b919,247 via UPI", "to": 233264, "width": 1.6039058333333331}, {"amount": 22855.91, "arrows": "to", "channel": "UPI", "color": "#a8dadc", "from": 100006, "time": "2026-03-03 14:03:35.416738", "title": "\u20b922,856 via UPI", "to": 274671, "width": 1.9046591666666666}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "repulsion": {
+            "centralGravity": 0.12,
+            "damping": 0.35,
+            "nodeDistance": 220,
+            "springConstant": 0.04,
+            "springLength": 180
+        },
+        "solver": "repulsion",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
